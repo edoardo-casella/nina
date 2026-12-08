@@ -4,6 +4,9 @@
 (function () {
   // Menu a due gruppi: pagine generiche della community + pagine del viaggio di quest'estate.
   const GROUPS = [
+    { title: "Estate 2027 · si vota", links: [
+      ["2027.html", "Estate 2027: dove andiamo?", "☀️"],
+    ] },
     { title: "Everywaves · la community", links: [
       ["manifesto.html", "Cos'è Everywaves", "⚓"],
       ["unisciti.html", "Vuoi imbarcarti?", "✉️"],
@@ -34,7 +37,8 @@
   ];
   // barra rapida (chip): solo pagine vere, esclude Plancia e i tab #forecast/#programma
   const BAND = GROUPS.flatMap(g => g.links).filter(([h]) => !h.startsWith("index.html"));
-  const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const here0 = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  const here = here0.includes(".") ? here0 : here0 + ".html"; // URL senza estensione (es. /2027)
 
   const css = `
   #nina-menu-btn{font-size:1.3rem;line-height:1;background:none;border:0;cursor:pointer;color:var(--soft,#7089a0);padding:0 .35rem;display:inline-flex;align-items:center}
@@ -90,8 +94,9 @@
   } else { btn.style.cssText = "position:fixed;top:.7rem;left:.7rem;z-index:91"; document.body.appendChild(btn); }
   // Barra rapida delle sezioni (la stessa "quicknav" della plancia) su OGNI pagina
   // tranne la plancia stessa (che ha gia' la sua). Unica sorgente qui: niente
-  // markup duplicato nelle singole pagine.
-  if (here !== "index.html") {
+  // markup duplicato nelle singole pagine. Le pagine "di sbarco" (es. 2027.html, aperta
+  // dal QR) la saltano con <body data-no-band>: il menu ☰ resta.
+  if (here !== "index.html" && !document.body.hasAttribute("data-no-band")) {
     const host = document.querySelector(".top") || document.querySelector("header");
     if (host) {
       const q = document.createElement("nav");

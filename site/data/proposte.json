@@ -1,6 +1,17 @@
 {
   "proposte": [
     {
+      "id": "estate-2027",
+      "title": "Estate 2027 — si vota il mare",
+      "when": "Agosto 2027 · 3 settimane",
+      "area": "Mediterraneo",
+      "lat": 39.2,
+      "lon": 12.6,
+      "blurb": "Catamarano da 11 posti, come Niña. In gara Baleari, Dodecaneso, Sardegna e Sicilia: metti i mari in ordine e mettiti in lista entro il 31 gennaio.",
+      "url": "2027.html",
+      "cta": "Vota il mare ›"
+    },
+    {
       "id": "bahamas-2027",
       "title": "Bahamas 2027",
       "when": "Pasqua o Natale 2027 (da decidere)",

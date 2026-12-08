@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estate 2027 · Everywaves</title>
+<meta name="description" content="Agosto 2027 in catamarano da 11 posti: quattro mari in gara. Vota la meta, dicci dove non verresti e mettiti in lista entro il 31 gennaio.">
+<meta property="og:title" content="Estate 2027 · Dove andiamo ad agosto?">
+<meta property="og:description" content="Baleari, Dodecaneso, Sardegna o Sicilia: un catamarano da 11 posti, tre settimane ad agosto. Si vota entro il 31 gennaio.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0A1424">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{
+  --paper:#FBFDFF; --sea-1:#EEF4F9; --sea-2:#D8E4EE; --panel:#FFFFFF;
+  --ink:#0B1320; --soft:#3E556B; --hair:#C4D2DF; --accent:#006B9F; --gold:#B8860B; --gold-2:#E5C158; --verde:#0A7A43; --rosso:#C0392B;
+  --display:"IBM Plex Sans Condensed",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#070E1A; --sea-1:#101E33; --sea-2:#1C3552; --panel:#0C1728;
+  --ink:#DCE7F5; --soft:#8299B4; --hair:#22384F; --accent:#35C4E7; --gold:#E5C158; --gold-2:#FBE7A8; --verde:#2FBF71; --rosso:#E2536F;
+}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:820px;margin:0 auto;border-left:1px solid var(--hair);border-right:1px solid var(--hair);min-height:100vh}
+.wrap{max-width:820px;margin:0 auto}
+a{color:var(--accent)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.1rem}
+.back{font:700 .66rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
+.top .tag{font:700 .66rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+section{padding:0 1.1rem 1.4rem}
+h2{font:700 .74rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
+  margin:1.7rem 0 1rem;display:flex;align-items:center;gap:.55rem;border-left:3px solid var(--gold);padding-left:.55rem}
+h2::after{content:"";flex:1;height:1px;background:var(--hair)}
+p + p{margin-top:.6rem}
+.soft{color:var(--soft)}
+/* hero */
+.hero{padding:1.8rem 1.1rem 1.2rem;background:linear-gradient(180deg,var(--sea-1),var(--paper))}
+.hero .yr{font:700 .64rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font:700 2.5rem/1.02 var(--display);letter-spacing:.01em;margin:.4rem 0 .6rem}
+.hero .sub{color:var(--soft);max-width:42rem}
+.facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.1rem;padding:0;list-style:none}
+.facts li{font:700 .62rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:99px;padding:.45rem .7rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--gold);border-radius:10px;padding:1rem 1.05rem}
+.cta .cd{font:700 1.9rem/1 var(--mono);color:var(--ink)}
+.cta .cd small{display:block;font:700 .56rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.3rem}
+.cta .why{flex:1;min-width:12rem;color:var(--soft);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font:700 .7rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--accent);border-radius:99px;padding:.75rem 1.1rem;white-space:nowrap}
+.btn.ghost{color:var(--soft);background:transparent;border:1px dashed var(--hair)}
+.btn:hover{filter:brightness(1.06)}
+/* gara live */
+.race{display:grid;gap:.55rem}
+.race .row{display:grid;grid-template-columns:8.5rem 1fr auto;align-items:center;gap:.7rem}
+.race .nm{font:700 .8rem/1.1 var(--body)}
+.race .bar{height:12px;background:var(--sea-2);border-radius:6px;overflow:hidden}
+.race .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--verde));border-radius:6px}
+.race .meta{font:400 .72rem/1.2 var(--mono);color:var(--soft);white-space:nowrap}
+@media (max-width:520px){
+  .race .row{grid-template-columns:1fr auto;row-gap:.3rem}
+  .race .bar{grid-column:1 / -1;grid-row:2}
+}
+.race-note{font-size:.8rem;color:var(--soft);margin-top:.7rem}
+/* barca */
+.boat{display:grid;grid-template-columns:1fr;gap:.8rem}
+.boat .spec{display:flex;flex-wrap:wrap;gap:.4rem}
+.boat .spec span{font:600 .78rem/1 var(--mono);background:var(--sea-1);border:1px solid var(--hair);border-radius:6px;padding:.4rem .55rem}
+/* mari */
+.mari{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media (min-width:640px){.mari{grid-template-columns:1fr 1fr}}
+.mare{background:var(--panel);border:1px solid var(--hair);border-top:3px solid var(--accent);border-radius:10px;padding:1rem 1.05rem;display:flex;flex-direction:column}
+.mare .kick{font:700 .56rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.mare h3{font:700 1.35rem/1.1 var(--display);margin:.35rem 0 .35rem}
+.mare .giro{font-size:.92rem;margin-bottom:.6rem}
+.mare ul{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.4rem;flex:1}
+.mare li{display:grid;grid-template-columns:1.3rem 1fr;gap:.35rem;font-size:.86rem;color:var(--soft)}
+.mare li b{color:var(--ink);font-weight:600}
+.mare .prezzo{border-top:1px solid var(--hair);padding-top:.7rem;font:700 1.05rem/1.1 var(--mono);color:var(--ink)}
+.mare .prezzo small{display:block;font:700 .54rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.3rem}
+.nota{font-size:.82rem;color:var(--soft);margin-top:.9rem}
+/* costi */
+.costi{display:grid;gap:.5rem}
+.costi .c{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;font-size:.92rem}
+/* timeline */
+.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--hair);margin-left:.4rem}
+.tl li{position:relative;padding:0 0 1rem 1.1rem}
+.tl li::before{content:"";position:absolute;left:-.42rem;top:.3rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+.tl li.now::before{background:var(--gold);border-color:var(--gold)}
+.tl .when{font:700 .62rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.tl p{font-size:.92rem;margin-top:.25rem}
+/* faq */
+details{border:1px solid var(--hair);border-radius:8px;background:var(--panel);margin-bottom:.5rem}
+summary{cursor:pointer;font-weight:600;padding:.75rem .9rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";color:var(--accent);margin-right:.5rem;font-weight:700}
+details[open] summary::before{content:"－"}
+details p{padding:0 .9rem .85rem;color:var(--soft);font-size:.92rem}
+footer{display:block;padding:1.6rem 1.1rem 3rem;text-align:center;color:var(--soft);font-size:.85rem}
+footer a.pl{display:inline-block;margin:.9rem .3rem 0;font:700 .66rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--soft);border:1px solid var(--hair);padding:.6rem 1rem;border-radius:99px}
+</style>
+</head>
+<body data-no-band>
+<div class="top"><div class="wrap">
+  <a class="back" href="index.html">‹ Plancia</a>
+  <span class="tag">☀️ Estate 2027</span>
+</div></div>
+<main>
+
+<header class="hero">
+  <div class="yr">Estate 2027 · agosto in catamarano</div>
+  <h1>Dove andiamo quest'estate?</h1>
+  <p class="sub">Si riparte con un catamarano da 11 posti veri, come Niña: sei cabine e nessuno a dormire in dinette. Tre settimane ad agosto, cambio equipaggio il sabato: si sale per una, due o tre settimane. Quattro mari in gara: mettili in ordine, dicci dove non verresti e mettiti in lista.</p>
+  <ul class="facts">
+    <li>⛵ 6 cabine · 11 posti</li>
+    <li>🗓️ 3 settimane ad agosto</li>
+    <li>🔁 cambio il sabato</li>
+    <li>🗳️ si vota fino al 31 gennaio</li>
+  </ul>
+  <div class="cta" id="cta">
+    <div class="cd"><span id="cd-n" class="num">—</span><small id="cd-l">giorni al voto</small></div>
+    <div class="why" id="cta-why">Il voto non impegna: serve a scegliere il mare e a capire quanti siamo, per chiedere i preventivi giusti.</div>
+    <span id="cta-btn"></span>
+  </div>
+</header>
+
+<section id="gara" hidden>
+  <h2>La gara</h2>
+  <div class="race" id="race"></div>
+  <p class="race-note" id="race-note"></p>
+</section>
+
+<section id="barca">
+  <h2>La barca</h2>
+  <div class="boat">
+    <p>Il modello è quello di Niña, il <b>Dufour 48 Catamaran</b>: 15 metri, flybridge, dissalatore e generatore. Se nel mare scelto non c'è, prendiamo un gemello della stessa taglia (Lagoon 50, Bali 4.8, Saona 47). La regola è una sola: <b>11 letti veri in cabine chiuse</b>, almeno 5 cabine.</p>
+    <div class="spec"><span>15 m</span><span>6 cabine</span><span>6 bagni</span><span>11 posti</span><span>dissalatore</span><span>generatore</span><span>tender</span></div>
+    <p class="soft"><a href="barca.html">Com'era Niña ›</a></p>
+  </div>
+</section>
+
+<section id="mari">
+  <h2>I quattro mari</h2>
+  <div class="mari">
+
+    <article class="mare" id="baleari">
+      <div class="kick">Spagna</div>
+      <h3>Baleari</h3>
+      <p class="giro">Ibiza e Formentera, oppure Maiorca e il parco di Cabrera.</p>
+      <ul>
+        <li><span>✓</span><span><b>Perché sì:</b> acqua turchese, calette di sabbia e la sera di Ibiza a due passi.</span></li>
+        <li><span>!</span><span><b>Occhio:</b> poche barche da 11 posti senza skipper. Ancora vietata sulla posidonia e ormeggi carissimi.</span></li>
+        <li><span>✈</span><span>Volo diretto da Bologna per Ibiza.</span></li>
+      </ul>
+      <div class="prezzo">≈ 1.000–1.150 €<small>a testa a settimana, solo barca</small></div>
+    </article>
+
+    <article class="mare" id="dodecaneso">
+      <div class="kick">Grecia, con un salto in Turchia</div>
+      <h3>Dodecaneso</h3>
+      <p class="giro">Da Kos: Nisyros e il suo vulcano, Symi, Tilos, Rodi. Una puntata a Datça o Bodrum, se il noleggiatore la permette.</p>
+      <ul>
+        <li><span>✓</span><span><b>Perché sì:</b> isole greche vere, taverne sul porto e la Turchia a mezza giornata di vela.</span></li>
+        <li><span>!</span><span><b>Occhio:</b> ad agosto soffia il Meltemi, forza 4–6 con raffiche più forti. Per la Turchia servono passaporto e qualche ora di pratiche al porto.</span></li>
+        <li><span>✈</span><span>Volo per Kos o Rodi, con scalo.</span></li>
+      </ul>
+      <div class="prezzo">≈ 1.050–1.200 €<small>a testa a settimana, solo barca</small></div>
+    </article>
+
+    <article class="mare" id="sardegna">
+      <div class="kick">Italia</div>
+      <h3>Sardegna</h3>
+      <p class="giro">Il Sud che non abbiamo mai fatto: Villasimius, Chia, Carloforte, Sant'Antioco. Oppure di nuovo Niña da Cannigione, verso Maddalena e Corsica.</p>
+      <ul>
+        <li><span>✓</span><span><b>Perché sì:</b> il mare più bello d'Italia, voli diretti, e Niña la conosciamo già.</span></li>
+        <li><span>!</span><span><b>Occhio:</b> quando arriva il Maestrale si resta in rada. Alla Maddalena servono il permesso del parco e ancoraggi fuori dalla posidonia.</span></li>
+        <li><span>✈</span><span>Volo diretto da Bologna per Olbia o Cagliari.</span></li>
+      </ul>
+      <div class="prezzo">≈ 850–1.250 €<small>a testa a settimana, solo barca</small></div>
+    </article>
+
+    <article class="mare" id="sicilia">
+      <div class="kick">Italia</div>
+      <h3>Sicilia · Eolie</h3>
+      <p class="giro">Da Portorosa: Vulcano, Lipari, Salina, Panarea e Stromboli che erutta di notte. In alternativa le Egadi da Trapani.</p>
+      <ul>
+        <li><span>✓</span><span><b>Perché sì:</b> tre catamarani gemelli di Niña già a listino per agosto 2027, con quasi tutte le settimane libere.</span></li>
+        <li><span>!</span><span><b>Occhio:</b> ad agosto le Eolie sono piene, e a Panarea e Stromboli ci sono limiti agli sbarchi.</span></li>
+        <li><span>✈</span><span>Volo diretto da Bologna per Catania o Palermo.</span></li>
+      </ul>
+      <div class="prezzo">≈ 900–1.150 €<small>a testa a settimana, solo barca</small></div>
+    </article>
+
+  </div>
+  <p class="nota">Prezzi: listini di agosto 2027 visti l'8 dicembre 2026, noleggio diviso in 11. Il prezzo vero arriva col preventivo, a fine gennaio.</p>
+</section>
+
+<section id="costi">
+  <h2>Quanto costa</h2>
+  <div class="costi">
+    <div class="c"><span>⛵</span><span><b>Quota barca</b>: la cifra di ogni mare, a testa per ogni settimana a bordo.</span></div>
+    <div class="c"><span>🧺</span><span><b>Pacchetto della barca</b> (pulizia finale, biancheria, tender): 250–850 € a settimana, diviso fra tutti.</span></div>
+    <div class="c"><span>🍝</span><span><b>Spese di bordo</b> (cambusa, gasolio, ormeggi): nel 2026 circa 40 € a testa al giorno.</span></div>
+    <div class="c"><span>✈️</span><span><b>Volo</b>: a parte, ognuno il suo.</span></div>
+  </div>
+</section>
+
+<section id="come">
+  <h2>Come funziona</h2>
+  <ol class="tl">
+    <li class="now"><div class="when">Da Natale al 31 gennaio</div><p>Metti i quattro mari in ordine, dici dove non verresti e ti metti in lista, con le settimane in cui puoi. Non impegna.</p></li>
+    <li><div class="when">Fine gennaio</div><p>Si sceglie il mare e si fissano i turni. Chiediamo i preventivi e blocchiamo la barca: ad agosto i catamarani da 11 posti spariscono presto.</p></li>
+    <li><div class="when">Febbraio</div><p>Conferma con l'acconto della quota barca.</p></li>
+    <li><div class="when">Primavera</div><p>Questionario d'equipaggio, cabine e piano di bordo.</p></li>
+    <li><div class="when">Agosto</div><p>Si molla l'ormeggio.</p></li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2>Domande</h2>
+  <details><summary>Posso venire una settimana sola?</summary><p>Sì. L'equipaggio cambia il sabato: si sale per una, due o tre settimane.</p></details>
+  <details><summary>Serve saper andare in barca?</summary><p>No. Lo skipper è Edoardo C.; a bordo si impara, si cucina a turno e si fanno tanti tuffi.</p></details>
+  <details><summary>Il voto mi impegna?</summary><p>No. La lista serve a capire quanti siamo e in quali settimane, per chiedere i preventivi giusti. L'impegno arriva con l'acconto, a febbraio.</p></details>
+  <details><summary>E la Turchia?</summary><p>Con una barca greca si può fare una puntata a Datça o Bodrum, se il noleggiatore la permette: qualche ora di pratiche al porto e passaporto. Lo confermiamo col preventivo.</p></details>
+  <details><summary>Chi vede i miei dati?</summary><p>Nome e contatto servono solo per organizzare il viaggio. Sul sito compaiono solo i numeri, mai i nomi.</p></details>
+</section>
+
+<footer>
+  Everywaves · la community di chi vuole andare in barca a vela<br>
+  <a class="pl" href="mete.html">Le mete ›</a><a class="pl" href="index.html">‹ Plancia</a>
+</footer>
+</main>
+
+<script>
+/* ==== CONFIG Estate 2027 ====
+   FORM_URL = link "viewform" del Google Form di voto e adesione (vuoto = voto non ancora aperto)
+   CHIUSURA = fine del voto */
+const FORM_URL = "";
+const CHIUSURA = new Date("2027-01-31T23:59:59+01:00");
+const MARI = { baleari: "Baleari", dodecaneso: "Dodecaneso", sardegna: "Sardegna", sicilia: "Sicilia · Eolie" };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])); }
+
+function cta() {
+  const ms = CHIUSURA - new Date();
+  const giorni = Math.ceil(ms / 86400000);
+  const n = document.getElementById("cd-n"), l = document.getElementById("cd-l");
+  const btn = document.getElementById("cta-btn"), why = document.getElementById("cta-why");
+  if (ms <= 0) {
+    n.textContent = "✓"; l.textContent = "voto chiuso";
+    why.textContent = "Il voto è chiuso: stiamo scegliendo il mare e chiedendo i preventivi. Ti scriviamo noi.";
+    btn.innerHTML = "";
+    return;
+  }
+  n.textContent = giorni;
+  l.textContent = giorni === 1 ? "ultimo giorno per votare" : "giorni per votare";
+  btn.innerHTML = FORM_URL
+    ? `<a class="btn" href="${esc(FORM_URL)}" target="_blank" rel="noopener">Vota e mettiti in lista ›</a>`
+    : `<span class="btn ghost">Il voto si apre a Natale</span>`;
+}
+
+/* La gara: data/estate2027.json (solo numeri, mai nomi). Formato:
+   {"aggiornato":"2026-12-20","in_lista":14,"risposte":20,
+    "mari":{"baleari":{"punti":31,"primi":4,"veti":3}, ...}}
+   punti = 3 al primo posto, 2 al secondo, 1 al terzo. Se il file manca la sezione resta nascosta. */
+function gara(d) {
+  if (!d || !d.mari) return;
+  const righe = Object.keys(MARI).map(id => ({ id, ...(d.mari[id] || {}) }))
+    .sort((a, b) => (b.punti || 0) - (a.punti || 0));
+  const max = Math.max(1, ...righe.map(r => r.punti || 0));
+  document.getElementById("race").innerHTML = righe.map(r => `
+    <div class="row">
+      <span class="nm">${esc(MARI[r.id])}</span>
+      <span class="bar"><i style="width:${Math.round(100 * (r.punti || 0) / max)}%"></i></span>
+      <span class="meta">${r.punti || 0} pt · ${r.primi || 0} primi · ${r.veti || 0} no</span>
+    </div>`).join("");
+  const parti = [];
+  if (d.risposte != null) parti.push(`${d.risposte} voti`);
+  if (d.in_lista != null) parti.push(`${d.in_lista} in lista`);
+  if (d.aggiornato) parti.push(`aggiornato al ${new Date(d.aggiornato).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}`);
+  document.getElementById("race-note").textContent = parti.join(" · ") + ". Punti: 3 al primo posto, 2 al secondo, 1 al terzo; «no» = chi non verrebbe.";
+  document.getElementById("gara").hidden = false;
+}
+
+cta();
+setInterval(cta, 60000);
+fetch("data/estate2027.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(gara).catch(() => {});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

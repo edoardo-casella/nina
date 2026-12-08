@@ -198,13 +198,13 @@ function showMeta(id, kind) {
   if (kind === "proposta") {
     const p = PROPOSTE.find(x => x.id === id);
     if (!p) return;
-    const cnt = COUNTS ? (COUNTS[p.id] || 0) : null;
+    const cnt = COUNTS && (p.id in COUNTS) ? COUNTS[p.id] : null;
     panel.className = "meta-panel next";
     panel.innerHTML = `<div class="mp-area"><span class="adot" style="background:var(--gold)"></span>${esc(p.area || "Prossima meta")} · ${esc(p.when || "")}</div>
       <h3>${esc(p.title)}</h3>
       <span class="mp-status next">Prossimo viaggio${cnt != null ? " · " + cnt + " interessati" : ""}</span>
       <p style="color:var(--soft);font-size:.92rem">${esc(p.blurb || "")}</p>
-      <a class="btn" href="#nuovi-viaggi">Vedi le proposte ↓</a>`;
+      <a class="btn" href="${p.url ? esc(p.url) : "#nuovi-viaggi"}">${p.url ? esc(p.cta || "Scopri ›") : "Vedi le proposte ↓"}</a>`;
     panel.hidden = false;
     return;
   }
@@ -259,8 +259,11 @@ function formLink(p) {
 }
 function proposteHTML() {
   const cards = PROPOSTE.map(p => {
-    const cnt = COUNTS ? (COUNTS[p.id] || 0) : null;
-    const btn = FORM_URL
+    const cnt = COUNTS && (p.id in COUNTS) ? COUNTS[p.id] : null;
+    // proposta con pagina sua (es. Estate 2027): il bottone porta lì invece che al form generico
+    const btn = p.url
+      ? `<a class="btn" href="${esc(p.url)}">${esc(p.cta || "Scopri ›")}</a>`
+      : FORM_URL
       ? `<a class="btn" href="${esc(formLink(p))}" target="_blank" rel="noopener">Sono interessato ›</a>`
       : `<span class="btn ghost">Adesioni in arrivo</span>`;
     return `<div class="pcard" id="prop-${p.id}">
