@@ -288,3 +288,24 @@ grant select, insert, update on public.members, public.access_requests,
 grant insert on public.access_requests to anon;
 grant select on public.profiles to anon;
 grant select on public.voyage_finance to authenticated;   -- niente anon, niente write
+
+-- ── Voto degli ospiti sulla location (matrimonio.html, festa del 23/12/2026) ──
+-- Anonimo: un voto per telefono. Il pubblico puo' SOLO inserire; fuori escono solo i conteggi.
+create table if not exists public.voto_location (
+  dispositivo uuid primary key,
+  created_at  timestamptz not null default now(),
+  scelta      text not null check (scelta in ('tabiano','desvergers','oneto','marcosanti','monterado',
+                'quattrocolonne','palo','montalfeo','capitano','mallaui'))
+);
+alter table public.voto_location enable row level security;
+drop policy if exists voto_location_insert on public.voto_location;
+create policy voto_location_insert on public.voto_location
+  for insert to anon, authenticated with check (true);
+revoke all on public.voto_location from anon, authenticated;
+grant insert (dispositivo, scelta) on public.voto_location to anon, authenticated;
+create or replace function public.voto_location_conteggi() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_object_agg(scelta, c), '{}'::jsonb)
+  from (select scelta, count(*) c from voto_location group by scelta) t $$;
+revoke all on function public.voto_location_conteggi() from public;
+grant execute on function public.voto_location_conteggi() to anon, authenticated;
