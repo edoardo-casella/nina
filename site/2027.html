@@ -8,6 +8,7 @@
 <meta property="og:title" content="Estate 2027 · Dove andiamo?">
 <meta property="og:description" content="Eolie, Sardegna, Grecia o Baleari in catamarano. Dicci dove, quando e con che budget: ci vuole un minuto.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://everywaves.com/img/2027/apertura.jpg">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0A1424">
@@ -51,9 +52,21 @@ h2::after{content:"";flex:1;height:1px;background:var(--hair)}
 .btn.ghost{color:var(--accent);background:transparent;border:1px solid var(--hair)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* apertura */
-.hero{padding:1.5rem 1.1rem 1.3rem;background:linear-gradient(180deg,var(--sea-1),var(--paper))}
-.hero h1{font:700 2.35rem/1.02 var(--display);margin:0 0 .55rem}
-.hero p{color:var(--soft);max-width:36rem;margin-bottom:1rem}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-height:min(76svh,600px);padding:9rem 1.1rem 1.4rem;color:#fff;background:#0B2A44;overflow:hidden}
+.hero img{position:absolute;top:0;left:0;width:100%;height:68%;object-fit:cover;object-position:60% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,42,68,0) 40%,rgba(11,42,68,.55) 54%,#0B2A44 68%)}
+.hero > :not(img){position:relative;z-index:1}
+.hero h1{font:700 2.6rem/1 var(--display);margin:0 0 .6rem;text-wrap:balance}
+.hero p{max-width:36rem;margin-bottom:1.1rem}
+.hero .btn{background:#fff;color:#0B1320}
+/* foto delle mete e di bordo */
+.costo .foto{position:relative;margin:0 0 .8rem;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sea-2)}
+.costo .foto img{display:block;width:100%;height:100%;object-fit:cover}
+.costo .foto figcaption{position:absolute;left:.6rem;bottom:.6rem;padding:.3rem .5rem;border-radius:6px;background:rgba(5,16,30,.68);color:#fff;font:400 .74rem/1.2 var(--body)}
+.striscia{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -1.1rem;padding:0 1.1rem .4rem;scroll-padding:0 1.1rem}
+.striscia figure{flex:0 0 58%;max-width:250px;scroll-snap-align:start}
+.striscia img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--sea-2)}
+.striscia figcaption{font-size:.84rem;color:var(--soft);margin-top:.35rem}
 /* costi: un intervallo per mare, tutti sulla stessa scala */
 .costo{padding:.85rem 0;border-bottom:1px solid var(--hair)}
 .costo:first-of-type{padding-top:0}
@@ -83,11 +96,13 @@ h2::after{content:"";flex:1;height:1px;background:var(--hair)}
 .op button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .op button[aria-pressed=true] small{color:inherit}
 .mari{display:grid;gap:.5rem;padding-top:.75rem}
-.mari button{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:center;gap:.7rem;text-align:left;min-height:56px}
+.mari button{display:grid;grid-template-columns:2.2rem 3.4rem 1fr auto;align-items:center;gap:.7rem;text-align:left;min-height:56px}
 .mari .pos{width:2.2rem;height:2.2rem;border-radius:50%;border:2px dashed var(--hair);display:flex;align-items:center;justify-content:center;font:700 1rem/1 var(--mono)}
-.mari .eur{font:400 .8rem/1.2 var(--mono);color:var(--soft);text-align:right}
+.mari img{display:block;width:3.4rem;height:2.6rem;object-fit:cover;border-radius:7px;background:var(--sea-2)}
+.mari .eur{white-space:nowrap;font:400 .8rem/1.2 var(--mono);color:var(--soft);text-align:right}
 .mari button[aria-pressed=true]{border-color:var(--accent);background:var(--panel)}
 .mari button[aria-pressed=true] .pos{border:0;background:var(--accent);color:var(--on-accent)}
+@media (max-width:359px){.mari button{grid-template-columns:2.2rem 1fr auto}.mari img{display:none}}
 .link{background:none;border:0;padding:.6rem 0;margin:0;color:var(--accent);font:600 .88rem/1.2 var(--body);text-decoration:underline;cursor:pointer}
 .campo{width:100%;margin-top:.75rem;padding:.75rem .8rem;border:1px solid var(--hair);border-radius:10px;background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--body)}
 textarea.campo{min-height:5.2rem;resize:vertical}
@@ -125,6 +140,7 @@ footer{padding:1.4rem 1.1rem 5rem;text-align:center;color:var(--soft);font-size:
 <main>
 
 <header class="hero">
+  <img src="img/2027/apertura.jpg" alt="Un catamarano all'ancora in una baia turchese" width="1000" height="853" fetchpriority="high">
   <h1>Estate 2027: dove andiamo?</h1>
   <p>Un catamarano da dieci posti, tre settimane fra fine luglio e inizio settembre. Si sale e si scende il sabato, anche per una settimana sola. Dicci dove, quando e con che budget: ci vuole un minuto e non impegna.</p>
   <a class="btn" href="#questionario" id="vai">Rispondi</a>
@@ -136,6 +152,18 @@ footer{padding:1.4rem 1.1rem 5rem;text-align:center;color:var(--soft);font-size:
   <div id="lista-costi"></div>
   <p class="nota">La linea scura è l'estate 2026. Le spese di bordo (cambusa, gasolio, ormeggi) sono una stima: 300 € a settimana.</p>
   <p class="nota">Per il 2027 sono prezzi di listino visti a dicembre, divisi per dieci persone: i preventivi veri arrivano a fine gennaio. Ferragosto è la settimana più cara, dal 21 agosto si scende.</p>
+</section>
+
+<section id="bordo">
+  <h2>Com'è a bordo</h2>
+  <div class="striscia" tabindex="0" role="group" aria-label="Foto dei viaggi passati, scorri di lato">
+    <figure><img src="img/2027/b-aperitivo.jpg" alt="Bicchieri di aperitivo a poppa davanti al tramonto" width="520" height="650" loading="lazy"><figcaption>L'aperitivo, 2020</figcaption></figure>
+    <figure><img src="img/2027/b-rada.jpg" alt="Catamarano all'ancora sotto una scogliera" width="520" height="650" loading="lazy"><figcaption>In rada alle Cicladi, 2024</figcaption></figure>
+    <figure><img src="img/2027/b-kayak.jpg" alt="Kayak e un gabbiano vicino al catamarano" width="520" height="650" loading="lazy"><figcaption>In kayak in Grecia, 2022</figcaption></figure>
+    <figure><img src="img/2027/b-tavola.jpg" alt="Il tavolo apparecchiato nel quadrato di Niña" width="520" height="650" loading="lazy"><figcaption>Il quadrato di Niña</figcaption></figure>
+    <figure><img src="img/2027/b-cabina.jpg" alt="Una cabina doppia di Niña" width="520" height="650" loading="lazy"><figcaption>Una doppia di Niña</figcaption></figure>
+    <figure><img src="img/2027/b-tramonto.jpg" alt="Barche all'ancora al tramonto" width="520" height="650" loading="lazy"><figcaption>Fine giornata, 2020</figcaption></figure>
+  </div>
 </section>
 
 <section id="questionario">
@@ -254,16 +282,20 @@ footer{padding:1.4rem 1.1rem 5rem;text-align:center;color:var(--soft);font-size:
 const CHIUSURA = new Date("2027-01-31T23:59:59+01:00");
 const BORDO = 300;
 const MARI = [
-  { id: "eolie", nome: "Eolie", barca: [950, 1200],
+  { id: "eolie", foto: "eolie.svg", mini: "eolie.svg", alt: "Disegno di Stromboli che erutta di notte", dida: "Stromboli di notte (disegno)",
+    nome: "Eolie", barca: [950, 1200],
     giro: "Da Portorosa: Vulcano, Lipari, Salina, Panarea e Stromboli che erutta di notte.",
     vento: "Vento leggero: ad agosto si va spesso a motore. Isole affollate." },
-  { id: "grecia", nome: "Grecia", barca: [1050, 1400],
+  { id: "grecia", foto: "grecia.jpg", mini: "grecia-mini.jpg", alt: "Un porto del Dodecaneso con le case colorate", dida: "Dodecaneso, 2013",
+    nome: "Grecia", barca: [1050, 1400],
     giro: "Dodecaneso da Kos: Nisyros e il suo vulcano, Symi, Tilos, Rodi.",
     vento: "Il più ventoso: ad agosto soffia il Meltemi, anche forte. Volo più lungo." },
-  { id: "sardegna", nome: "Sardegna", barca: [1100, 1350],
+  { id: "sardegna", foto: "sardegna.jpg", mini: "sardegna-mini.jpg", alt: "Barche all'ancora in acqua turchese", dida: "Sardegna e Corsica, 2020",
+    nome: "Sardegna", barca: [1100, 1350],
     giro: "Dal Nord: La Maddalena e la Corsica, come nel 2026.",
     vento: "Buon vento; quando arriva il Maestrale forte si resta in rada." },
-  { id: "baleari", nome: "Baleari", barca: [1200, 2300],
+  { id: "baleari", foto: "baleari.jpg", mini: "baleari-mini.jpg", alt: "Barca a vela davanti a una spiaggia", dida: "Baleari, 2018",
+    nome: "Baleari", barca: [1200, 2300],
     giro: "Ibiza e Formentera, oppure Maiorca e Cabrera.",
     vento: "Brezze medie. Il prezzo più basso è di una sola barca, a Palma e solo fino al 21 agosto: a Ibiza si parte da circa 1.950 €." },
 ];
@@ -302,6 +334,7 @@ const salva = () => { try { localStorage.setItem(BOZZA, JSON.stringify(R)); } ca
       <p>${ANNO.dove}. In media circa ${eur(ANNO.barca)} € di barca, da 700 a 1.300 secondo settimana e cabina, più ${BORDO} a bordo.</p>
     </div>` + MARI.map(m => { const t = tot(m); return `
     <div class="costo">
+      <figure class="foto"><img src="img/2027/${m.foto}" alt="${m.alt}" width="960" height="540" loading="lazy"><figcaption>${m.dida}</figcaption></figure>
       <div class="testa"><h3>${m.nome}</h3><span class="tot">${eur(t[0])}–${eur(t[1])} €</span></div>
       <div class="scala" role="img" aria-label="${m.nome}: da ${eur(t[0])} a ${eur(t[1])} euro, contro circa ${eur(rif)} nel 2026"><i style="left:${pc(t[0])};right:${(100 - parseFloat(pc(t[1]))).toFixed(1)}%"></i><b style="left:${pc(rif)}"></b></div>
       <p>${eur(m.barca[0])}–${eur(m.barca[1])} € di barca, più ${BORDO} a bordo.</p>
@@ -323,7 +356,7 @@ document.querySelectorAll("[data-uno],[data-piu]").forEach(box => {
     cambia(k);
   });
 });
-$("mari").innerHTML = MARI.map(m => { const t = tot(m); return `<button type="button" data-v="${m.id}"><span class="pos"></span><span>${m.nome}</span><span class="eur">${eur(t[0])}–${eur(t[1])} €</span></button>`; }).join("");
+$("mari").innerHTML = MARI.map(m => { const t = tot(m); return `<button type="button" data-v="${m.id}"><span class="pos"></span><img src="img/2027/${m.mini}" alt="" width="64" height="46"><span>${m.nome}</span><span class="eur">${eur(t[0])}–${eur(t[1])} €</span></button>`; }).join("");
 $("mari").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const v = b.dataset.v;
