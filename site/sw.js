@@ -8,15 +8,17 @@
 // SHELL si bumpa a ogni release del guscio; DATA NON si rinomina mai
 // (l'activate cancella le cache con altri nomi: si perderebbe l'ultimo
 // briefing buono per l'offline).
-const SHELL = "nina-shell-v113";
+const SHELL = "nina-shell-v114";
 const DATA = "nina-data-v1";
-const FILES = ["./", "./index.html", "./skipper.html", "./classifica.html", "./aneddoti.html", "./mete.html", "./2027.html", "./barca.html", "./arrivi.html", "./avionica.html", "./guida.html", "./membro.html", "./viaggio.html", "./paese.html", "./foto.html", "./manifesto.html", "./unisciti.html", "./login.html", "./profilo.html", "./privacy.html", "./cielo.html", "./rotta.html", "./diario.html", "./riepilogo.html", "./oroscopo.html", "./theme.js", "./nav.js", "./ranks.js", "./config.js", "./auth.js", "./zodiac.js", "./manifest.json",
+const FILES = ["./", "./index.html", "./skipper.html", "./classifica.html", "./aneddoti.html", "./mete.html", "./barca.html", "./arrivi.html", "./avionica.html", "./guida.html", "./membro.html", "./viaggio.html", "./paese.html", "./foto.html", "./manifesto.html", "./unisciti.html", "./login.html", "./profilo.html", "./privacy.html", "./cielo.html", "./rotta.html", "./diario.html", "./riepilogo.html", "./oroscopo.html", "./theme.js", "./nav.js", "./ranks.js", "./config.js", "./auth.js", "./zodiac.js", "./manifest.json",
                "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 // niente conti.json: i dati riservati (conti, arrivi) stanno su Supabase dietro
 // login e NON devono mai passare da questa cache
 const DATAFILES = ["./data/briefing.json", "./data/weather.json", "./data/arrivi.json", "./data/lamma.json",
                    "./data/program.json", "./data/destinations.json", "./data/skipper.json", "./data/crew.json", "./data/trips.json", "./data/anecdotes.json", "./data/diario.json", "./data/riepilogo.json", "./data/mete.json", "./data/proposte.json", "./data/proposte_counts.json"];
 
+// il questionario va sempre in rete: mai una copia vecchia, mai ricaricato
+const IS2027 = /\/2027(\.html)?$/;
 const isJson = r => r.ok && (r.headers.get("content-type") || "").includes("json");
 
 self.addEventListener("install", e => {
@@ -44,13 +46,14 @@ self.addEventListener("activate", e => {
     // guscio nuovo attivato: ricarica UNA volta le finestre aperte così prendono
     // subito la versione appena deployata (niente client fermi su quella vecchia).
     const wins = await self.clients.matchAll({ type: "window" });
-    for (const w of wins) { try { w.navigate(w.url); } catch (err) {} }
+    // tranne /2027: chi sta compilando il questionario perderebbe il filo
+    for (const w of wins) { if (IS2027.test(new URL(w.url).pathname)) continue; try { w.navigate(w.url); } catch (err) {} }
   })());
 });
 
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || (url.origin === location.origin && IS2027.test(url.pathname))) return;
 
   // cross-origin: si intercettano SOLO i font (utili offline). Tutto il resto
   // — Supabase (dati riservati, like), CDN supabase-js — va diretto in rete e

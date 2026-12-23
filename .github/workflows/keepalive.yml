@@ -3,11 +3,11 @@ name: Keep-alive Supabase
 # Il progetto Supabase (free tier) si mette in pausa dopo 7 giorni senza
 # richieste: cadrebbero login/area equipaggio, "Il tuo viaggio", like e qualita'
 # sui profili. Fino al 2026-08-31 ci pensava il refresh del briefing ogni 3 ore
-# (sospeso a crociera conclusa). Basta una chiamata REST due volte a settimana:
+# (sospeso a crociera conclusa). Serve una chiamata REST al giorno:
 # nessun deploy, nessun JSON rigenerato. Senza i secret lo step avvisa e basta.
 on:
   schedule:
-    - cron: "17 5 * * 1,4"   # lunedi' e giovedi' 05:17 UTC: margine sul limite dei 7 giorni
+    - cron: "17 5 * * *"   # ogni giorno 05:17 UTC: con due volte a settimana il 21/10/2026 e' andato in pausa lo stesso
   workflow_dispatch:
 
 permissions: {}

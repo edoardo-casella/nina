@@ -1,5 +1,5 @@
 {
-  "_nota": "Conteggi del voto Estate 2027 per la sezione La gara di 2027.html: solo numeri, mai nomi. Si aggiorna a mano dalle risposte del Google Form. Per ogni mare (sardegna, sicilia, baleari): persone = chi l'ha spuntato, giorni = somma dei giorni di chi l'ha spuntato. Con mari null la sezione resta nascosta.",
+  "_nota": "Non piu usato dal 23/12/2026: i conteggi arrivano da Supabase (funzione sondaggio_2027_conteggi, vedi supabase/schema.sql).",
   "aggiornato": null,
   "risposte": null,
   "mari": null

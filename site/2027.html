@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estate 2027 · Everywaves</title>
-<meta name="description" content="Fra agosto e inizio settembre 2027 in catamarano da 10–11 posti: Sardegna, Sicilia o Baleari. Dicci dove verresti e per quanti giorni, entro il 31 gennaio.">
+<meta name="description" content="Estate 2027 in catamarano: Eolie, Sardegna, Grecia o Baleari. Dicci dove, quando e con che budget. Ci vuole un minuto.">
 <meta property="og:title" content="Estate 2027 · Dove andiamo?">
-<meta property="og:description" content="Sardegna, Sicilia o Baleari: un catamarano da 10–11 posti, tre settimane fra agosto e inizio settembre. Si vota entro il 31 gennaio.">
+<meta property="og:description" content="Eolie, Sardegna, Grecia o Baleari in catamarano. Dicci dove, quando e con che budget: ci vuole un minuto.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -25,258 +25,413 @@
   --paper:#070E1A; --sea-1:#101E33; --sea-2:#1C3552; --panel:#0C1728;
   --ink:#DCE7F5; --soft:#8299B4; --hair:#22384F; --accent:#35C4E7; --gold:#E5C158; --gold-2:#FBE7A8; --verde:#2FBF71; --rosso:#E2536F;
 }}
+:root{--on-accent:#fff}
+html[data-theme="dark"]{--on-accent:#06121F}
 *{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
-main{max-width:820px;margin:0 auto;border-left:1px solid var(--hair);border-right:1px solid var(--hair);min-height:100vh}
-.wrap{max-width:820px;margin:0 auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;border-left:1px solid var(--hair);border-right:1px solid var(--hair);min-height:100vh}
 a{color:var(--accent)}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.1rem}
+.top .wrap{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.6rem 1.1rem}
 .back{font:700 .66rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
 .top .tag{font:700 .66rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-section{padding:0 1.1rem 1.4rem}
-h2{font:700 .74rem/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);
-  margin:1.7rem 0 1rem;display:flex;align-items:center;gap:.55rem;border-left:3px solid var(--gold);padding-left:.55rem}
+section{padding:0 1.1rem 1.2rem;scroll-margin-top:3.4rem}
+h2{font:700 .8rem/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--soft);
+  margin:1.6rem 0 .9rem;display:flex;align-items:center;gap:.55rem;border-left:3px solid var(--gold);padding-left:.55rem}
 h2::after{content:"";flex:1;height:1px;background:var(--hair)}
-p + p{margin-top:.6rem}
 .soft{color:var(--soft)}
-/* hero */
-.hero{padding:1.8rem 1.1rem 1.2rem;background:linear-gradient(180deg,var(--sea-1),var(--paper))}
-.hero .yr{font:700 .64rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.hero h1{font:700 2.5rem/1.02 var(--display);letter-spacing:.01em;margin:.4rem 0 .6rem}
-.hero .sub{color:var(--soft);max-width:42rem}
-.facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.1rem;padding:0;list-style:none}
-.facts li{font:700 .62rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:99px;padding:.45rem .7rem}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;background:var(--panel);border:1px solid var(--hair);border-left:3px solid var(--gold);border-radius:10px;padding:1rem 1.05rem}
-.cta .cd{font:700 1.9rem/1 var(--mono);color:var(--ink)}
-.cta .cd small{display:block;font:700 .56rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.3rem}
-.cta .why{flex:1;min-width:12rem;color:var(--soft);font-size:.9rem}
-.btn{display:inline-flex;align-items:center;gap:.4rem;font:700 .7rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--accent);border-radius:99px;padding:.75rem 1.1rem;white-space:nowrap}
-.btn.ghost{color:var(--soft);background:transparent;border:1px dashed var(--hair)}
-.btn:hover{filter:brightness(1.06)}
-/* gara live */
-.race{display:grid;gap:.55rem}
-.race .row{display:grid;grid-template-columns:8.5rem 1fr auto;align-items:center;gap:.7rem}
-.race .nm{font:700 .8rem/1.1 var(--body)}
-.race .bar{height:12px;background:var(--sea-2);border-radius:6px;overflow:hidden}
-.race .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--verde));border-radius:6px}
-.race .meta{font:400 .72rem/1.2 var(--mono);color:var(--soft);white-space:nowrap}
-@media (max-width:520px){
-  .race .row{grid-template-columns:1fr auto;row-gap:.3rem}
-  .race .bar{grid-column:1 / -1;grid-row:2}
-}
-.race-note{font-size:.8rem;color:var(--soft);margin-top:.7rem}
-/* barca */
-.boat{display:grid;grid-template-columns:1fr;gap:.8rem}
-.boat .spec{display:flex;flex-wrap:wrap;gap:.4rem}
-.boat .spec span{font:600 .78rem/1 var(--mono);background:var(--sea-1);border:1px solid var(--hair);border-radius:6px;padding:.4rem .55rem}
-/* mari */
-.mari{display:grid;grid-template-columns:1fr;gap:.9rem}
-@media (min-width:640px){.mari{grid-template-columns:1fr 1fr}}
-.mare{background:var(--panel);border:1px solid var(--hair);border-top:3px solid var(--accent);border-radius:10px;padding:1rem 1.05rem;display:flex;flex-direction:column}
-.mare .kick{font:700 .56rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.mare h3{font:700 1.35rem/1.1 var(--display);margin:.35rem 0 .35rem}
-.mare .giro{font-size:.92rem;margin-bottom:.6rem}
-.mare ul{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.4rem;flex:1}
-.mare li{display:grid;grid-template-columns:1.3rem 1fr;gap:.35rem;font-size:.86rem;color:var(--soft)}
-.mare li b{color:var(--ink);font-weight:600}
-.mare .prezzo{border-top:1px solid var(--hair);padding-top:.7rem;font:700 1.05rem/1.1 var(--mono);color:var(--ink)}
-.mare .prezzo small{display:block;font:700 .54rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.3rem}
-.nota{font-size:.82rem;color:var(--soft);margin-top:.9rem}
-/* costi */
-.costi{display:grid;gap:.5rem}
-.costi .c{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;font-size:.92rem}
-/* timeline */
-.tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--hair);margin-left:.4rem}
-.tl li{position:relative;padding:0 0 1rem 1.1rem}
-.tl li::before{content:"";position:absolute;left:-.42rem;top:.3rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
-.tl li.now::before{background:var(--gold);border-color:var(--gold)}
-.tl .when{font:700 .62rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
-.tl p{font-size:.92rem;margin-top:.25rem}
-/* faq */
+.nota{font-size:.84rem;color:var(--soft);margin-top:.8rem}
+.nota + .nota{margin-top:.45rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font:700 .86rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  color:var(--on-accent);background:var(--accent);border:0;border-radius:99px;padding:.8rem 1.5rem;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{color:var(--accent);background:transparent;border:1px solid var(--hair)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* apertura */
+.hero{padding:1.5rem 1.1rem 1.3rem;background:linear-gradient(180deg,var(--sea-1),var(--paper))}
+.hero h1{font:700 2.35rem/1.02 var(--display);margin:0 0 .55rem}
+.hero p{color:var(--soft);max-width:36rem;margin-bottom:1rem}
+/* costi: un intervallo per mare, tutti sulla stessa scala */
+.costo{padding:.85rem 0;border-bottom:1px solid var(--hair)}
+.costo:first-of-type{padding-top:0}
+.costo .testa{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem}
+.costo h3{font:700 1.2rem/1.15 var(--display)}
+.costo .tot{font:700 1.05rem/1.1 var(--mono);white-space:nowrap}
+.costo .scala{position:relative;height:10px;margin:.55rem 0;background:var(--sea-2);border-radius:5px}
+.costo .scala i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.costo .scala b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.costo p{font-size:.9rem;color:var(--soft)}
+.costo p + p{margin-top:.2rem}
+/* questionario */
+.dom{border:1px solid var(--hair);background:var(--panel);border-radius:12px;padding:1rem;margin:0 0 .8rem;min-width:0;scroll-margin-top:4rem}
+.dom.err{border-color:var(--rosso)}
+.dom legend{float:left;width:100%;padding:0;font:700 1.12rem/1.2 var(--display)}
+.dom legend + *{clear:both}
+.dom .aiuto{font-size:.88rem;color:var(--soft);padding-top:.25rem}
+.dom .msg{display:none;color:var(--rosso);font-weight:600;font-size:.88rem;margin-top:.55rem}
+.dom.err .msg{display:block}
+.op{display:grid;gap:.5rem;padding-top:.75rem;grid-template-columns:1fr 1fr}
+.op.uno{grid-template-columns:1fr}
+.op.tre{grid-template-columns:repeat(3,1fr)}
+.op.quattro{grid-template-columns:repeat(4,1fr)}
+.op button,.mari button{min-height:48px;padding:.55rem .6rem;border:1px solid var(--hair);border-radius:10px;background:var(--sea-1);color:var(--ink);
+  font:600 .95rem/1.2 var(--body);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.op button small{display:block;font-weight:400;font-size:.78rem;margin-top:.15rem;color:var(--soft)}
+.op button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.op button[aria-pressed=true] small{color:inherit}
+.mari{display:grid;gap:.5rem;padding-top:.75rem}
+.mari button{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:center;gap:.7rem;text-align:left;min-height:56px}
+.mari .pos{width:2.2rem;height:2.2rem;border-radius:50%;border:2px dashed var(--hair);display:flex;align-items:center;justify-content:center;font:700 1rem/1 var(--mono)}
+.mari .eur{font:400 .8rem/1.2 var(--mono);color:var(--soft);text-align:right}
+.mari button[aria-pressed=true]{border-color:var(--accent);background:var(--panel)}
+.mari button[aria-pressed=true] .pos{border:0;background:var(--accent);color:var(--on-accent)}
+.link{background:none;border:0;padding:.6rem 0;margin:0;color:var(--accent);font:600 .88rem/1.2 var(--body);text-decoration:underline;cursor:pointer}
+.campo{width:100%;margin-top:.75rem;padding:.75rem .8rem;border:1px solid var(--hair);border-radius:10px;background:var(--paper);color:var(--ink);font:400 16px/1.4 var(--body)}
+textarea.campo{min-height:5.2rem;resize:vertical}
+.esito{font-size:.9rem;margin-top:.7rem;padding:.6rem .75rem;border-radius:8px;background:var(--sea-1);color:var(--ink)}
+.fac{font:700 .95rem/1.3 var(--display);margin:1.3rem 0 .7rem}
+.fac span{font:400 .88rem/1.3 var(--body);color:var(--soft)}
+.miele{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.invio{margin-top:1.1rem}
+.invio .btn{width:100%}
+.errore{color:var(--rosso);font-weight:600;margin-top:.7rem}
+/* grazie + classifica */
+.grazie{border:1px solid var(--hair);background:var(--panel);border-radius:12px;padding:1.1rem;scroll-margin-top:4rem}
+.grazie:focus{outline:none}
+.grazie h3{font:700 1.5rem/1.1 var(--display);margin-bottom:.4rem}
+.race{display:grid;gap:.75rem}
+.race .row{display:grid;grid-template-columns:1fr auto;gap:.3rem .7rem;align-items:baseline}
+.race .nm{font-weight:600}
+.race .meta{font:400 .82rem/1.2 var(--mono);color:var(--soft)}
+.race .bar{grid-column:1/-1;height:10px;background:var(--sea-2);border-radius:5px;overflow:hidden}
+.race .bar i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
 details{border:1px solid var(--hair);border-radius:8px;background:var(--panel);margin-bottom:.5rem}
-summary{cursor:pointer;font-weight:600;padding:.75rem .9rem;list-style:none}
+summary{cursor:pointer;font-weight:600;padding:.85rem .9rem;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"＋";color:var(--accent);margin-right:.5rem;font-weight:700}
 details[open] summary::before{content:"－"}
-details p{padding:0 .9rem .85rem;color:var(--soft);font-size:.92rem}
-footer{display:block;padding:1.6rem 1.1rem 3rem;text-align:center;color:var(--soft);font-size:.85rem}
-footer a.pl{display:inline-block;margin:.9rem .3rem 0;font:700 .66rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--soft);border:1px solid var(--hair);padding:.6rem 1rem;border-radius:99px}
+details p{padding:0 .9rem .85rem;color:var(--soft);font-size:.94rem}
+footer{padding:1.4rem 1.1rem 5rem;text-align:center;color:var(--soft);font-size:.85rem}
 </style>
 </head>
 <body data-no-band>
 <div class="top"><div class="wrap">
-  <a class="back" href="index.html">‹ Plancia</a>
-  <span class="tag">☀️ Estate 2027</span>
+  <a class="back" href="index.html">Everywaves</a>
+  <span class="tag">Estate 2027</span>
 </div></div>
 <main>
 
 <header class="hero">
-  <div class="yr">Estate 2027 · in catamarano</div>
-  <h1>Dove andiamo quest'estate?</h1>
-  <p class="sub">Si riparte con un catamarano grande come Niña: almeno cinque cabine e 10 letti veri, nessuno a dormire in dinette. Tre settimane fra agosto e inizio settembre, cambio equipaggio il sabato: si sale per una, due o tre settimane. Tre mari possibili: dicci dove verresti e per quanti giorni.</p>
-  <ul class="facts">
-    <li>⛵ 5–6 cabine · 10–11 posti</li>
-    <li>🗓️ 3 settimane fra agosto e inizio settembre</li>
-    <li>🔁 cambio il sabato</li>
-    <li>🗳️ si vota fino al 31 gennaio</li>
-  </ul>
-  <div class="cta" id="cta">
-    <div class="cd"><span id="cd-n" class="num">—</span><small id="cd-l">giorni al voto</small></div>
-    <div class="why" id="cta-why">Il voto non impegna: serve a scegliere il mare e a capire quanti siamo, per chiedere i preventivi giusti.</div>
-    <span id="cta-btn"></span>
-  </div>
+  <h1>Estate 2027: dove andiamo?</h1>
+  <p>Un catamarano da dieci posti, tre settimane fra fine luglio e inizio settembre. Si sale e si scende il sabato, anche per una settimana sola. Dicci dove, quando e con che budget: ci vuole un minuto e non impegna.</p>
+  <a class="btn" href="#questionario" id="vai">Rispondi</a>
 </header>
-
-<section id="gara" hidden>
-  <h2>La gara</h2>
-  <div class="race" id="race"></div>
-  <p class="race-note" id="race-note"></p>
-</section>
-
-<section id="barca">
-  <h2>La barca</h2>
-  <div class="boat">
-    <p>Il modello preferito è quello di Niña, il <b>Dufour 48 Catamaran</b>: 15 metri, flybridge, dissalatore e generatore. Dove non c'è o non è libero, va bene un catamarano simile: Bali 4.6 o 4.8, Lagoon 50, Saona o Tanna 47. La regola è una sola: <b>almeno 5 cabine chiuse e 10 letti veri</b>. L'undicesimo sale solo se la barca ha un letto in più, come Niña nel 2026.</p>
-    <div class="spec"><span>15 m</span><span>5–6 cabine</span><span>10–11 posti</span><span>dissalatore</span><span>generatore</span><span>tender</span></div>
-    <p class="soft"><a href="barca.html">Com'era Niña ›</a></p>
-  </div>
-</section>
-
-<section id="mari">
-  <h2>I tre mari</h2>
-  <div class="mari">
-
-    <article class="mare" id="baleari">
-      <div class="kick">Spagna</div>
-      <h3>Baleari</h3>
-      <p class="giro">Ibiza e Formentera, oppure Maiorca e il parco di Cabrera.</p>
-      <ul>
-        <li><span>✓</span><span><b>Perché sì:</b> acqua turchese, calette di sabbia e la sera di Ibiza a due passi.</span></li>
-        <li><span>!</span><span><b>Occhio:</b> il gemello di Niña qui c'è solo con equipaggio, e senza skipper i catamarani adatti sono tre. La cifra più bassa è un Saona 47 del 2018 a Palma, libero tre settimane di fila solo fino al 21 agosto; a Ibiza si va da 1.650 a 2.300 €. Ancora vietata sulla posidonia e ormeggi carissimi.</span></li>
-        <li><span>✈</span><span>Voli da Bologna per Ibiza (diretti nel 2026).</span></li>
-      </ul>
-      <div class="prezzo">≈ 1.200–2.300 €<small>a testa a settimana, barca e pacchetto</small></div>
-    </article>
-
-    <article class="mare" id="sardegna">
-      <div class="kick">Italia</div>
-      <h3>Sardegna</h3>
-      <p class="giro">Di nuovo il Nord da Cannigione, verso Maddalena e Corsica. Oppure il Sud che non abbiamo mai fatto: Villasimius, Chia, Carloforte, Sant'Antioco.</p>
-      <ul>
-        <li><span>✓</span><span><b>Perché sì:</b> il mare più bello d'Italia, a un'ora di volo da Bologna, e gemelli di Niña già a listino per agosto 2027 nel Nord, vicino a Cannigione: due al prezzo qui sotto, altri sei, da 12 posti, fino a 1.800 €.</span></li>
-        <li><span>!</span><span><b>Occhio:</b> quando arriva il Maestrale si resta in rada. Alla Maddalena servono il permesso del parco e ancoraggi fuori dalla posidonia. Per il Sud, a Cagliari per ora non abbiamo trovato una barca adatta libera tre settimane di fila.</span></li>
-        <li><span>✈</span><span>Voli da Bologna per Olbia e Cagliari (diretti nel 2026).</span></li>
-      </ul>
-      <div class="prezzo">≈ 1.100–1.350 €<small>a testa a settimana, barca e pacchetto</small></div>
-    </article>
-
-    <article class="mare" id="sicilia">
-      <div class="kick">Italia</div>
-      <h3>Sicilia · Eolie</h3>
-      <p class="giro">Da Portorosa: Vulcano, Lipari, Salina, Panarea e Stromboli che erutta di notte. In alternativa le Egadi da Trapani.</p>
-      <ul>
-        <li><span>✓</span><span><b>Perché sì:</b> quattro gemelli di Niña già a listino per agosto 2027, tre alle Eolie e uno a Palermo, e un Bali 4.6 del 2025 libero in tutte le settimane del voto.</span></li>
-        <li><span>!</span><span><b>Occhio:</b> ad agosto le Eolie sono piene, e a Panarea e Stromboli ci sono limiti agli sbarchi.</span></li>
-        <li><span>✈</span><span>Voli da Bologna per Catania e Palermo (diretti nel 2026).</span></li>
-      </ul>
-      <div class="prezzo">≈ 950–1.200 €<small>a testa a settimana, barca e pacchetto</small></div>
-    </article>
-
-  </div>
-  <p class="nota">Prezzi: listini 2027 visti l'8 e il 9 dicembre 2026, a testa per settimana con 10 a bordo e tre settimane di fila fra il 31 luglio e l'11 settembre, barca e pacchetto (pulizia finale, biancheria, tender). In Sicilia e Sardegna le tre settimane dal 21 agosto costano circa il 15–20% meno di quelle di Ferragosto. Il prezzo vero arriva col preventivo, a fine gennaio.</p>
-</section>
 
 <section id="costi">
   <h2>Quanto costa</h2>
-  <div class="costi">
-    <div class="c"><span>⛵</span><span><b>Quota barca</b>: la cifra di ogni mare, a testa per ogni settimana a bordo, pacchetto compreso.</span></div>
-    <div class="c"><span>🍝</span><span><b>Spese di bordo</b> (cambusa, gasolio, ormeggi): nel 2026 circa 40 € a testa al giorno.</span></div>
-    <div class="c"><span>✈️</span><span><b>Volo</b>: a parte, ognuno il suo.</span></div>
+  <p class="soft" style="margin-bottom:1rem">A testa per una settimana: barca e spese di bordo, volo escluso.</p>
+  <div id="lista-costi"></div>
+  <p class="nota">La linea scura è l'estate 2026. Le spese di bordo (cambusa, gasolio, ormeggi) sono una stima: 300 € a settimana.</p>
+  <p class="nota">Per il 2027 sono prezzi di listino visti a dicembre, divisi per dieci persone: i preventivi veri arrivano a fine gennaio. Ferragosto è la settimana più cara, dal 21 agosto si scende.</p>
+</section>
+
+<section id="questionario">
+  <h2>Il questionario</h2>
+  <form id="modulo" novalidate>
+    <fieldset class="dom" data-k="nome">
+      <legend><label for="nome">Come ti chiami?</label></legend>
+      <p class="aiuto">Ognuno compila il suo, anche le coppie.</p>
+      <input class="campo" id="nome" name="nome" type="text" maxlength="80" autocomplete="name" placeholder="Nome e cognome">
+      <p class="msg">Scrivi nome e cognome.</p>
+    </fieldset>
+
+    <fieldset class="dom" data-k="mari">
+      <legend>Dove vorresti andare?</legend>
+      <p class="aiuto">Tocca in ordine: il primo è il preferito. Se un posto non ti va, lascialo fuori.</p>
+      <div class="mari" id="mari"></div>
+      <button class="link" type="button" id="azzera" hidden>Rifai l'ordine</button>
+      <p class="msg">Tocca almeno un posto.</p>
+    </fieldset>
+
+    <fieldset class="dom" data-k="quante">
+      <legend>Quante settimane faresti?</legend>
+      <div class="op quattro" data-uno="quante"></div>
+      <p class="msg">Scegli una risposta.</p>
+    </fieldset>
+
+    <fieldset class="dom" data-k="settimane">
+      <legend>Quando potresti venire?</legend>
+      <p class="aiuto">Segna tutte le settimane possibili, da sabato a sabato.</p>
+      <div class="op" data-piu="settimane"></div>
+      <p class="msg">Segna almeno una settimana.</p>
+    </fieldset>
+
+    <fieldset class="dom" data-k="budget">
+      <legend>Quanto spenderesti a settimana?</legend>
+      <p class="aiuto">Barca e spese di bordo, volo escluso. Lo vede solo Edoardo.</p>
+      <div class="op uno" data-uno="budget"></div>
+      <p class="esito" id="esito" aria-live="polite" hidden></p>
+      <p class="msg">Scegli una fascia.</p>
+    </fieldset>
+
+    <p class="fac">Ancora qualche domanda <span>(facoltative, ma aiutano a organizzare)</span></p>
+
+    <fieldset class="dom" data-k="con_chi">
+      <legend>Con chi verresti?</legend>
+      <div class="op" data-uno="con_chi"></div>
+    </fieldset>
+    <fieldset class="dom" data-k="cabina">
+      <legend>Che cabina ti va bene?</legend>
+      <p class="aiuto">Nel 2026 un letto a castello costava meno di una doppia con bagno.</p>
+      <div class="op" data-uno="cabina"></div>
+    </fieldset>
+    <fieldset class="dom" data-k="esperienza">
+      <legend>Hai già fatto vacanze in barca a vela?</legend>
+      <div class="op" data-uno="esperienza"></div>
+    </fieldset>
+    <fieldset class="dom" data-k="interessi">
+      <legend>Cosa non deve mancare?</legend>
+      <div class="op" data-piu="interessi"></div>
+    </fieldset>
+    <fieldset class="dom" data-k="acconto">
+      <legend>A febbraio potresti versare un acconto?</legend>
+      <p class="aiuto">I catamarani grandi finiscono presto: per bloccarne uno serve l'acconto.</p>
+      <div class="op tre" data-uno="acconto"></div>
+    </fieldset>
+    <fieldset class="dom" data-k="contatto">
+      <legend><label for="contatto">Telefono o email</label></legend>
+      <p class="aiuto">Solo se Edoardo non ce l'ha già.</p>
+      <input class="campo" id="contatto" name="contatto" type="text" maxlength="120" autocomplete="off">
+    </fieldset>
+    <fieldset class="dom" data-k="note">
+      <legend><label for="note">Vuoi aggiungere qualcosa?</label></legend>
+      <textarea class="campo" id="note" name="note" maxlength="600" placeholder="Date impossibili, con chi divideresti la cabina, idee"></textarea>
+    </fieldset>
+
+    <div class="miele" aria-hidden="true"><label>Lascia vuoto <input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="invio">
+      <button class="btn" type="submit" id="invia">Invia le risposte</button>
+      <p class="errore" id="errore" role="alert" hidden></p>
+      <p class="nota">Le tue risposte le legge solo Edoardo, per organizzare il viaggio. Sul sito compaiono solo i totali, mai i nomi. <a href="privacy.html">Privacy</a></p>
+    </div>
+  </form>
+
+  <div class="grazie" id="grazie" tabindex="-1" hidden>
+    <h3 id="g-tit">Grazie!</h3>
+    <p>Le risposte sono arrivate. Si chiude il 31 gennaio, poi scegliamo la meta e chiediamo i preventivi. Se cambi idea, rimanda il questionario con lo stesso nome: vale l'ultimo.</p>
+    <p style="margin-top:1rem"><button class="btn ghost" type="button" id="altro">Compila per un'altra persona</button></p>
   </div>
 </section>
 
-<section id="come">
-  <h2>Come funziona</h2>
-  <ol class="tl">
-    <li class="now"><div class="when">Da Natale al 31 gennaio</div><p>Ci dici dove verresti e per quanti giorni. Non impegna.</p></li>
-    <li><div class="when">Fine gennaio</div><p>Si sceglie il mare e si fissano i turni. Chiediamo i preventivi e blocchiamo la barca: ad agosto i catamarani grandi spariscono presto.</p></li>
-    <li><div class="when">Febbraio</div><p>Conferma con l'acconto della quota barca.</p></li>
-    <li><div class="when">Primavera</div><p>Questionario d'equipaggio, cabine e piano di bordo.</p></li>
-    <li><div class="when">Agosto</div><p>Si molla l'ormeggio.</p></li>
-  </ol>
+<section id="gara" hidden>
+  <h2>La classifica finora</h2>
+  <div class="race" id="race"></div>
+  <p class="nota" id="race-note"></p>
 </section>
 
 <section id="faq">
   <h2>Domande</h2>
+  <details><summary>Che barca sarà?</summary><p>Un catamarano come Niña, quello dell'estate 2026: circa 15 metri, almeno cinque cabine chiuse e dieci letti veri. Il modello esatto dipende dalla meta. <a href="barca.html">Com'era Niña</a></p></details>
   <details><summary>Posso venire una settimana sola?</summary><p>Sì. L'equipaggio cambia il sabato: si sale per una, due o tre settimane.</p></details>
-  <details><summary>Serve saper andare in barca?</summary><p>No. Lo skipper è Edoardo C.; a bordo si impara, si cucina a turno e si fanno tanti tuffi.</p></details>
-  <details><summary>Il voto mi impegna?</summary><p>No. Serve a capire quanti siamo e per quanti giorni, per chiedere i preventivi giusti. L'impegno arriva con l'acconto, a febbraio.</p></details>
-  <details><summary>Chi vede i miei dati?</summary><p>Il nome serve solo per organizzare il viaggio. Sul sito compaiono solo i numeri, mai i nomi.</p></details>
+  <details><summary>Serve saper andare in barca?</summary><p>No. Lo skipper è Edoardo; a bordo si impara, si cucina a turno e si fanno tanti tuffi.</p></details>
+  <details><summary>Rispondere mi impegna?</summary><p>No. Serve a scegliere la meta e a capire quanti siamo. L'impegno arriva a febbraio, con l'acconto.</p></details>
 </section>
 
-<footer>
-  Everywaves · la community di chi vuole andare in barca a vela<br>
-  <a class="pl" href="mete.html">Le mete ›</a><a class="pl" href="index.html">‹ Plancia</a>
-</footer>
+<footer>Everywaves, la community di chi vuole andare in barca a vela<br><a href="mete.html">Le mete</a> · <a href="riepilogo.html">Il giro del 2026</a></footer>
 </main>
 
+<script src="config.js"></script>
 <script>
-/* ==== CONFIG Estate 2027 ====
-   FORM_URL = link "viewform" del Google Form di voto e adesione (vuoto = voto non ancora aperto)
-   CHIUSURA = fine del voto */
-const FORM_URL = "";
+/* ==== Estate 2027 ====
+   Risposte: tabella Supabase sondaggio_2027 (supabase/schema.sql), si leggono da admin.html.
+   I codici qui sotto devono restare uguali ai check della tabella.
+   Costi: barca = listini 12knots dell'8-9/12/2026, noleggio + obbligatori diviso 10 (data/estate-2027.local.lavoro/
+   rosa_risultati.md); 2026 = quote pagate, 31.246 EUR / 219 notti x 7. A bordo = 41 EUR al giorno (budget 2026) x 7. */
 const CHIUSURA = new Date("2027-01-31T23:59:59+01:00");
-const MARI = { sardegna: "Sardegna", sicilia: "Sicilia · Eolie", baleari: "Baleari" };
+const BORDO = 300;
+const MARI = [
+  { id: "eolie", nome: "Eolie", barca: [950, 1200],
+    giro: "Da Portorosa: Vulcano, Lipari, Salina, Panarea e Stromboli che erutta di notte.",
+    vento: "Vento leggero: ad agosto si va spesso a motore. Isole affollate." },
+  { id: "grecia", nome: "Grecia", barca: [1050, 1400],
+    giro: "Dodecaneso da Kos: Nisyros e il suo vulcano, Symi, Tilos, Rodi.",
+    vento: "Il più ventoso: ad agosto soffia il Meltemi, anche forte. Volo più lungo." },
+  { id: "sardegna", nome: "Sardegna", barca: [1100, 1350],
+    giro: "Dal Nord: La Maddalena e la Corsica, come nel 2026.",
+    vento: "Buon vento; quando arriva il Maestrale forte si resta in rada." },
+  { id: "baleari", nome: "Baleari", barca: [1200, 2300],
+    giro: "Ibiza e Formentera, oppure Maiorca e Cabrera.",
+    vento: "Brezze medie. Il prezzo più basso è di una sola barca, a Palma e solo fino al 21 agosto: a Ibiza si parte da circa 1.950 €." },
+];
+const ANNO = { nome: "Estate 2026", dove: "Corsica e Maddalena", barca: 1000 };
+const SETT = [["2027-07-17", "17–24 luglio"], ["2027-07-24", "24–31 luglio"], ["2027-07-31", "31 luglio–7 agosto"], ["2027-08-07", "7–14 agosto"],
+  ["2027-08-14", "14–21 agosto", "Ferragosto"], ["2027-08-21", "21–28 agosto"], ["2027-08-28", "28 agosto–4 settembre"], ["2027-09-04", "4–11 settembre"]];
+const FASCE = [["fino_1250", "Fino a 1.250 €", 1250], ["1250_1500", "1.250–1.500 €", 1500], ["1500_1800", "1.500–1.800 €", 1800],
+  ["1800_2300", "1.800–2.300 €", 2300], ["oltre_2300", "Più di 2.300 €", Infinity]];
+const OPZ = {
+  quante: [[1, "1"], [2, "2"], [3, "3"], [0, "Non so"]],
+  settimane: SETT,
+  budget: FASCE.map(f => [f[0], f[1]]),
+  con_chi: [["solo", "Per conto mio"], ["coppia", "In coppia"], ["amici", "Con amici"], ["famiglia", "In famiglia"]],
+  cabina: [["doppia_bagno", "Doppia con bagno"], ["doppia", "Doppia, bagno in comune"], ["singolo", "Letto a castello"], ["indifferente", "È uguale"]],
+  esperienza: [["prima_volta", "Mai"], ["ospite", "Sì, da ospite"], ["aiuto", "Sì, so dare una mano"], ["patente", "Ho la patente nautica"]],
+  interessi: [["vela", "Navigare a vela"], ["bagni", "Bagni e snorkeling"], ["serate", "Serate a terra"], ["trekking", "Camminate"], ["relax", "Riposo"], ["cibo", "Mangiare bene"]],
+  acconto: [["si", "Sì"], ["dipende", "Dipende"], ["no", "No"]],
+};
+const OBBL = ["nome", "mari", "quante", "settimane", "budget"];
+const BOZZA = "ew27_bozza";
+const $ = id => document.getElementById(id);
+const eur = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+const tot = m => [m.barca[0] + BORDO, m.barca[1] + BORDO];
+const vuoto = () => ({ nome: "", contatto: "", note: "", mari: [], settimane: [], interessi: [] });
+let R = vuoto();
+try { R = { ...R, ...JSON.parse(localStorage.getItem(BOZZA) || "{}") }; } catch (e) {}
+const salva = () => { try { localStorage.setItem(BOZZA, JSON.stringify(R)); } catch (e) {} };
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])); }
+/* costi */
+(function () {
+  const lo = 1000, hi = 2700, pc = v => (100 * (v - lo) / (hi - lo)).toFixed(1) + "%";
+  const rif = ANNO.barca + BORDO;
+  $("lista-costi").innerHTML = `
+    <div class="costo">
+      <div class="testa"><h3>${ANNO.nome}</h3><span class="tot">circa ${eur(rif)} €</span></div>
+      <p>${ANNO.dove}. In media circa ${eur(ANNO.barca)} € di barca, da 700 a 1.300 secondo settimana e cabina, più ${BORDO} a bordo.</p>
+    </div>` + MARI.map(m => { const t = tot(m); return `
+    <div class="costo">
+      <div class="testa"><h3>${m.nome}</h3><span class="tot">${eur(t[0])}–${eur(t[1])} €</span></div>
+      <div class="scala" role="img" aria-label="${m.nome}: da ${eur(t[0])} a ${eur(t[1])} euro, contro circa ${eur(rif)} nel 2026"><i style="left:${pc(t[0])};right:${(100 - parseFloat(pc(t[1]))).toFixed(1)}%"></i><b style="left:${pc(rif)}"></b></div>
+      <p>${eur(m.barca[0])}–${eur(m.barca[1])} € di barca, più ${BORDO} a bordo.</p>
+      <p>${m.giro}</p>
+      <p>${m.vento}</p>
+    </div>`; }).join("");
+})();
 
-function cta() {
-  const ms = CHIUSURA - new Date();
-  const giorni = Math.ceil(ms / 86400000);
-  const n = document.getElementById("cd-n"), l = document.getElementById("cd-l");
-  const btn = document.getElementById("cta-btn"), why = document.getElementById("cta-why");
-  if (ms <= 0) {
-    n.textContent = "✓"; l.textContent = "voto chiuso";
-    why.textContent = "Il voto è chiuso: stiamo scegliendo il mare e chiedendo i preventivi. Ti scriviamo noi.";
-    btn.innerHTML = "";
+/* questionario: bottoni */
+document.querySelectorAll("[data-uno],[data-piu]").forEach(box => {
+  const k = box.dataset.uno || box.dataset.piu, piu = !!box.dataset.piu;
+  box.innerHTML = OPZ[k].map(([v, t, s]) => `<button type="button" data-v="${v}">${t}${s ? `<small>${s}</small>` : ""}</button>`).join("");
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const v = k === "quante" ? Number(b.dataset.v) : b.dataset.v;
+    if (piu) R[k] = R[k].includes(v) ? R[k].filter(x => x !== v) : [...R[k], v];
+    else if (R[k] === v && !OBBL.includes(k)) delete R[k];
+    else R[k] = v;
+    cambia(k);
+  });
+});
+$("mari").innerHTML = MARI.map(m => { const t = tot(m); return `<button type="button" data-v="${m.id}"><span class="pos"></span><span>${m.nome}</span><span class="eur">${eur(t[0])}–${eur(t[1])} €</span></button>`; }).join("");
+$("mari").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const v = b.dataset.v;
+  R.mari = R.mari.includes(v) ? R.mari.filter(x => x !== v) : [...R.mari, v];
+  cambia("mari");
+});
+$("azzera").addEventListener("click", () => { R.mari = []; cambia("mari"); });
+["nome", "contatto", "note"].forEach(k => $(k).addEventListener("input", () => { R[k] = $(k).value; cambia(k); }));
+
+function dipingi(testi) {
+  document.querySelectorAll("[data-uno],[data-piu]").forEach(box => {
+    const k = box.dataset.uno || box.dataset.piu;
+    box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed",
+      box.dataset.piu ? R[k].includes(b.dataset.v) : R[k] != null && String(R[k]) === b.dataset.v));
+  });
+  $("mari").querySelectorAll("button").forEach(b => {
+    const i = R.mari.indexOf(b.dataset.v), m = MARI.find(x => x.id === b.dataset.v);
+    b.setAttribute("aria-pressed", i >= 0);
+    b.setAttribute("aria-label", m.nome + (i >= 0 ? `, posto ${i + 1}` : ", non scelto"));
+    b.querySelector(".pos").textContent = i >= 0 ? i + 1 : "";
+  });
+  $("azzera").hidden = !R.mari.length;
+  if (testi) ["nome", "contatto", "note"].forEach(k => { $(k).value = R[k] || ""; });
+  const f = FASCE.find(x => x[0] === R.budget), es = $("esito");
+  es.hidden = !f;
+  if (f) {
+    const ok = MARI.filter(m => tot(m)[0] < f[2]).map(m => m.nome);
+    es.textContent = f[2] === Infinity ? "Con questa cifra, a oggi, si trova una barca in tutti e quattro i posti, anche a Ibiza."
+      : ok.length === MARI.length ? "Con questa cifra, a oggi, si trova una barca in tutti e quattro i posti; alle Baleari la scelta è poca."
+      : ok.length ? `Con questa cifra, a oggi, si trova una barca qui: ${ok.join(", ")}.`
+      : "Oggi i listini partono un po' più su, ma saperlo ci aiuta a cercare.";
+  }
+}
+function cambia(k) {
+  salva(); dipingi();
+  const d = document.querySelector(`.dom[data-k="${k}"]`);
+  if (d.classList.contains("err") && valido(k)) d.classList.remove("err");
+}
+const valido = k => k === "nome" ? R.nome.trim().length >= 2 : Array.isArray(R[k]) ? R[k].length > 0 : R[k] != null;
+
+/* invio */
+const API = window.NINA_CONFIG.SUPABASE_URL + "/rest/v1/";
+const TESTE = { apikey: window.NINA_CONFIG.SUPABASE_ANON_KEY, Authorization: "Bearer " + window.NINA_CONFIG.SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+$("modulo").addEventListener("submit", async e => {
+  e.preventDefault();
+  const manca = OBBL.filter(k => !valido(k));
+  document.querySelectorAll(".dom").forEach(d => d.classList.toggle("err", manca.includes(d.dataset.k)));
+  if (manca.length) {
+    const d = document.querySelector(`.dom[data-k="${manca[0]}"]`);
+    d.scrollIntoView({ block: "start" }); d.querySelector("input,button").focus({ preventScroll: true });
     return;
   }
-  n.textContent = giorni;
-  l.textContent = giorni === 1 ? "ultimo giorno per votare" : "giorni per votare";
-  btn.innerHTML = FORM_URL
-    ? `<a class="btn" href="${esc(FORM_URL)}" target="_blank" rel="noopener">Vota e mettiti in lista ›</a>`
-    : `<span class="btn ghost">Il voto si apre a Natale</span>`;
+  const b = $("invia"), er = $("errore");
+  b.disabled = true; b.textContent = "Invio…"; er.hidden = true;
+  const riga = { nome: R.nome.trim(), contatto: (R.contatto || "").trim() || null, note: (R.note || "").trim() || null,
+    quante: R.quante, settimane: [...R.settimane].sort(), mari: R.mari, budget: R.budget,
+    con_chi: R.con_chi || null, cabina: R.cabina || null, esperienza: R.esperienza || null,
+    interessi: R.interessi.length ? R.interessi : null, acconto: R.acconto || null };
+  try {
+    if (!$("sito").value) {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+      const r = await fetch(API + "sondaggio_2027", { method: "POST", headers: { ...TESTE, Prefer: "return=minimal" }, body: JSON.stringify(riga), signal: c.signal });
+      clearTimeout(t);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    }
+    try { localStorage.removeItem(BOZZA); } catch (x) {}
+    $("g-tit").textContent = `Grazie, ${riga.nome.split(/\s+/)[0]}!`;
+    $("modulo").hidden = true; $("grazie").hidden = false;
+    $("grazie").scrollIntoView({ block: "start" }); $("grazie").focus({ preventScroll: true });
+    conteggi();
+  } catch (x) {
+    er.textContent = "Non è partito: controlla la connessione e riprova. Le risposte restano salvate su questo telefono.";
+    er.hidden = false;
+  }
+  b.disabled = false; b.textContent = "Invia le risposte";
+});
+$("altro").addEventListener("click", () => {
+  R = vuoto(); salva(); dipingi(true);
+  $("grazie").hidden = true; $("modulo").hidden = false;
+  $("questionario").scrollIntoView({ block: "start" });
+});
+
+/* classifica: solo totali, dal database (sotto le 5 risposte arriva solo il numero) */
+async function conteggi() {
+  try {
+    const d = await fetch(API + "rpc/sondaggio_2027_conteggi", { method: "POST", headers: TESTE, body: "{}" }).then(r => r.ok ? r.json() : null);
+    if (!d || !d.risposte) return;
+    if (!d.mari) {
+      if ($("grazie").hidden) return;
+      $("race").innerHTML = "";
+      $("race-note").textContent = (d.risposte === 1 ? "Per ora c'è una risposta" : `Per ora ci sono ${d.risposte} risposte`) + ": la classifica compare da cinque in su.";
+    } else {
+      const righe = MARI.map(m => ({ nome: m.nome, punti: 0, primi: 0, ...(d.mari[m.id] || {}) })).sort((a, b) => b.punti - a.punti || b.primi - a.primi);
+      const max = Math.max(1, righe[0].punti);
+      $("race").innerHTML = righe.map(r => `<div class="row"><span class="nm">${r.nome}</span><span class="meta">${r.punti} punti, prima scelta di ${r.primi}</span><span class="bar"><i style="width:${Math.round(100 * r.punti / max)}%"></i></span></div>`).join("");
+      $("race-note").textContent = `${d.risposte} risposte. Quattro punti al primo posto, tre al secondo, due al terzo, uno al quarto.`;
+    }
+    $("gara").hidden = false;
+  } catch (e) {}
 }
 
-/* La gara: data/estate2027.json (solo numeri, mai nomi). Formato:
-   {"aggiornato":"2027-01-10","risposte":20,
-    "mari":{"sardegna":{"persone":14,"giorni":168}, ...}}
-   persone = chi ha spuntato quel mare (se ne possono spuntare più d'uno);
-   giorni = la somma dei giorni che vorrebbero fare (7, 14 o 21). Se il file manca la sezione resta nascosta. */
-function gara(d) {
-  if (!d || !d.mari) return;
-  const righe = Object.keys(MARI).map(id => ({ id, ...(d.mari[id] || {}) }))
-    .sort((a, b) => (b.persone || 0) - (a.persone || 0) || (b.giorni || 0) - (a.giorni || 0));
-  const max = Math.max(1, ...righe.map(r => r.persone || 0));
-  document.getElementById("race").innerHTML = righe.map(r => `
-    <div class="row">
-      <span class="nm">${esc(MARI[r.id])}</span>
-      <span class="bar"><i style="width:${Math.round(100 * (r.persone || 0) / max)}%"></i></span>
-      <span class="meta">${r.persone || 0} ${r.persone === 1 ? "persona" : "persone"} · ${r.giorni || 0} giorni</span>
-    </div>`).join("");
-  const parti = [];
-  if (d.risposte != null) parti.push(`${d.risposte} ${d.risposte === 1 ? "risposta" : "risposte"}`);
-  if (d.aggiornato) parti.push(`aggiornato al ${new Date(d.aggiornato).toLocaleDateString("it-IT", { day: "numeric", month: "long" })}`);
-  document.getElementById("race-note").textContent = parti.join(" · ") + ". Persone: chi verrebbe in quel mare (se ne possono scegliere più d'uno); giorni: quanti ne vorrebbero fare in tutto.";
-  document.getElementById("gara").hidden = false;
+dipingi(true);
+if (new Date() > CHIUSURA) {
+  $("modulo").innerHTML = "<p>Il questionario è chiuso: stiamo scegliendo la meta e chiedendo i preventivi. Ti scriviamo noi.</p>";
+  $("vai").hidden = true;
 }
-
-cta();
-setInterval(cta, 60000);
-fetch("data/estate2027.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(gara).catch(() => {});
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+conteggi();
+/* Niente service worker da qui: alla prima attivazione ricarica le finestre aperte, e chi compila perderebbe il filo. */
 </script>
 <script src="nav.js"></script>
 </body>

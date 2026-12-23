@@ -68,7 +68,50 @@ th{font:700 .58rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase
 <script>
 const esc = s => String(s ?? "").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
 const fmtT = t => t ? new Date(t).toLocaleString("it", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
-let C = null, IDS = [], PEOPLE = [];
+let C = null, IDS = [], PEOPLE = [], Q27 = [];
+
+/* questionario Estate 2027 (2027.html): stessi codici della tabella sondaggio_2027 */
+const T27 = {
+  eolie: "Eolie", sardegna: "Sardegna", baleari: "Baleari", grecia: "Grecia",
+  fino_1250: "fino a 1.250 €", "1250_1500": "1.250–1.500 €", "1500_1800": "1.500–1.800 €", "1800_2300": "1.800–2.300 €", oltre_2300: "più di 2.300 €",
+  solo: "per conto suo", coppia: "in coppia", amici: "con amici", famiglia: "in famiglia",
+  doppia_bagno: "doppia con bagno", doppia: "doppia, bagno in comune", singolo: "letto a castello", indifferente: "cabina indifferente",
+  prima_volta: "mai in barca a vela", ospite: "già ospite in barca", aiuto: "sa dare una mano", patente: "patente nautica",
+};
+const t27 = k => T27[k] || k;
+const g27 = d => new Date(d + "T12:00").toLocaleDateString("it", { day: "numeric", month: "short" });
+// chi rimanda il modulo con lo stesso nome: vale l'ultima risposta (Q27 è già dal più recente)
+const ultime27 = () => { const v = new Set(); return Q27.filter(r => { const k = r.nome.trim().toLowerCase(); return !v.has(k) && v.add(k); }); };
+function html27() {
+  const u = ultime27(), n = u.length;
+  if (!n) return `<div class="card"><p style="color:var(--soft)">Ancora nessuna risposta.</p></div>`;
+  const conta = (chiavi, f) => chiavi.map(k => [k, u.filter(r => f(r, k)).length]);
+  const riga = (t, v) => `<tr><td>${t}</td><td style="font-family:var(--mono)">${v}</td></tr>`;
+  const mari = ["eolie", "sardegna", "baleari", "grecia"].map(k => [k, u.reduce((s, r) => s + (r.mari.includes(k) ? 4 - r.mari.indexOf(k) : 0), 0), u.filter(r => r.mari[0] === k).length]).sort((a, b) => b[1] - a[1]);
+  const sett = conta(["2027-07-17", "2027-07-24", "2027-07-31", "2027-08-07", "2027-08-14", "2027-08-21", "2027-08-28", "2027-09-04"], (r, k) => r.settimane.includes(k));
+  const bud = conta(["fino_1250", "1250_1500", "1500_1800", "1800_2300", "oltre_2300"], (r, k) => r.budget === k);
+  return `<div class="card"><table><tbody>
+      ${mari.map(([k, p, c]) => riga(t27(k), `${p} punti · prima scelta di ${c}`)).join("")}
+      ${sett.map(([k, c]) => riga("dal " + g27(k), c)).join("")}
+      ${bud.map(([k, c]) => riga(t27(k), c)).join("")}
+      ${riga("settimane chieste in tutto", u.reduce((s, r) => s + r.quante, 0))}
+    </tbody></table>
+    <div class="row" style="margin-top:.7rem"><button onclick="csv27()">Scarica per Excel</button></div></div>
+    <details><summary class="note" style="cursor:pointer">Le risposte una per una (${n})</summary>
+    ${u.map(r => `<div class="card"><b class="who">${esc(r.nome)}</b>${r.contatto ? ` — ${esc(r.contatto)}` : ""}
+      <div class="meta">${fmtT(r.created_at)}</div>
+      <div class="msgtxt">${esc(r.mari.map((m, i) => `${i + 1}. ${t27(m)}`).join("  "))}
+${esc(r.quante ? `${r.quante} ${r.quante === 1 ? "settimana" : "settimane"}` : "settimane: non sa")}, libero dal ${esc(r.settimane.map(g27).join(", "))}
+${esc([t27(r.budget), r.con_chi, r.cabina, r.esperienza].filter(Boolean).map(t27).join(" · "))}${r.acconto ? `\nAcconto a febbraio: ${esc(r.acconto)}` : ""}${r.interessi ? `\nNon deve mancare: ${esc(r.interessi.join(", "))}` : ""}${r.note ? `\n«${esc(r.note)}»` : ""}</div></div>`).join("")}</details>`;
+}
+window.csv27 = () => {
+  const col = ["created_at", "nome", "contatto", "mari", "quante", "settimane", "budget", "con_chi", "cabina", "esperienza", "interessi", "acconto", "note"];
+  // testo libero di chiunque: un apice davanti a = + - @ evita che Excel lo legga come formula
+  const cella = v => { let t = Array.isArray(v) ? v.join(" > ") : String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const testo = "\ufeff" + [col.join(";"), ...ultime27().map(r => col.map(c => cella(r[c])).join(";"))].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([testo], { type: "text/csv" })); a.download = "estate-2027-risposte.csv"; a.click();
+};
 
 async function crewIds() {
   try {
@@ -88,12 +131,14 @@ async function render() {
   C = await ninaAuth.client();
   if (!IDS.length) IDS = await crewIds();
 
-  const [reqs, membs, blobs, vf] = await Promise.all([
+  const [reqs, membs, blobs, vf, q27] = await Promise.all([
     C.from("access_requests").select("*").order("created_at", { ascending: false }),
     C.from("members").select("*").order("created_at", { ascending: false }),
     C.from("private_blobs").select("key,updated_at"),
     C.from("voyage_finance").select("crew_id,updated_at"),   // RLS: l'admin le vede tutte
+    C.from("sondaggio_2027").select("*").order("created_at", { ascending: false }),   // RLS: solo admin
   ]);
+  Q27 = q27.data || [];
   const rNew = (reqs.data || []).filter(r => r.status === "new");
   const rOld = (reqs.data || []).filter(r => r.status !== "new");
   const opts = sel => `<option value="">— scegli crew_id —</option>` +
@@ -113,6 +158,7 @@ async function render() {
   };
 
   app.innerHTML = `
+  <section><h2>Estate 2027 · ${ultime27().length} risposte</h2>${html27()}</section>
   <section><h2>Richieste di accesso ${rNew.length ? `· ${rNew.length}` : ""}</h2>
     ${rNew.length ? rNew.map(r => `<div class="card">
       <b class="who">${esc(r.name)}</b> — <span style="font-family:var(--mono)">${esc(r.email)}</span>

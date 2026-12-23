@@ -219,6 +219,68 @@ create table if not exists public.bot_state (
 );
 alter table public.bot_state enable row level security;
 
+-- ── Questionario Estate 2027 (2027.html, dai QR della festa del 23/12/2026) ──
+-- Il pubblico puo' SOLO inserire; legge e cancella solo l'admin (admin.html).
+-- Sul sito escono solo i conteggi, dalla funzione qui sotto. Codici = 2027.html.
+create table if not exists public.sondaggio_2027 (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz not null default now(),
+  nome        text not null check (char_length(btrim(nome)) between 2 and 80),
+  contatto    text check (char_length(contatto) <= 120),
+  quante      smallint not null check (quante between 0 and 3),        -- 0 = non lo so ancora
+  settimane   text[] not null check (cardinality(settimane) between 1 and 8 and settimane <@ array[
+                '2027-07-17','2027-07-24','2027-07-31','2027-08-07','2027-08-14','2027-08-21','2027-08-28','2027-09-04']),
+  mari        text[] not null check (cardinality(mari) between 1 and 4 and mari <@ array[
+                'eolie','sardegna','baleari','grecia']),               -- in ordine: il primo e' il preferito
+  budget      text not null check (budget in ('fino_1250','1250_1500','1500_1800','1800_2300','oltre_2300')),
+  con_chi     text check (con_chi in ('solo','coppia','amici','famiglia')),
+  cabina      text check (cabina in ('doppia_bagno','doppia','singolo','indifferente')),
+  esperienza  text check (esperienza in ('prima_volta','ospite','aiuto','patente')),
+  interessi   text[] check (cardinality(interessi) <= 6 and interessi <@ array[
+                'vela','bagni','serate','trekking','relax','cibo']),
+  acconto     text check (acconto in ('si','dipende','no')),
+  note        text check (char_length(note) <= 600)
+);
+alter table public.sondaggio_2027 enable row level security;
+
+drop policy if exists sondaggio_2027_insert on public.sondaggio_2027;
+create policy sondaggio_2027_insert on public.sondaggio_2027
+  for insert to anon, authenticated with check (true);
+drop policy if exists sondaggio_2027_admin_select on public.sondaggio_2027;
+create policy sondaggio_2027_admin_select on public.sondaggio_2027
+  for select to authenticated using (public.is_admin());
+drop policy if exists sondaggio_2027_admin_delete on public.sondaggio_2027;
+create policy sondaggio_2027_admin_delete on public.sondaggio_2027
+  for delete to authenticated using (public.is_admin());
+
+revoke all on public.sondaggio_2027 from anon, authenticated;
+grant insert (nome, contatto, quante, settimane, mari, budget, con_chi, cabina, esperienza, interessi, acconto, note)
+  on public.sondaggio_2027 to anon, authenticated;
+grant select, delete on public.sondaggio_2027 to authenticated;       -- filtrati dalla RLS: solo admin
+
+-- Conteggi pubblici: mai nomi ne' budget; sotto le 5 risposte solo il totale.
+-- Se uno rimanda il modulo con lo stesso nome vale l'ultima risposta.
+-- Punti: 4 al primo mare, 3 al secondo, 2 al terzo, 1 al quarto.
+create or replace function public.sondaggio_2027_conteggi() returns jsonb
+language sql stable security definer set search_path = public as $$
+  with u as (
+    select distinct on (lower(btrim(nome))) mari, settimane
+    from sondaggio_2027 order by lower(btrim(nome)), created_at desc
+  ), n as (select count(*) c from u),
+  m as (
+    select t.mare, sum(5 - t.pos) punti, count(*) filter (where t.pos = 1) primi
+    from u, unnest(u.mari) with ordinality t(mare, pos) group by t.mare
+  ), s as (
+    select w, count(*) c from u, unnest(u.settimane) w group by w
+  )
+  select case when n.c < 5 then jsonb_build_object('risposte', n.c)
+    else jsonb_build_object('risposte', n.c,
+      'mari', (select jsonb_object_agg(mare, jsonb_build_object('punti', punti, 'primi', primi)) from m),
+      'settimane', (select jsonb_object_agg(w, c) from s)) end
+  from n $$;
+revoke all on function public.sondaggio_2027_conteggi() from public;
+grant execute on function public.sondaggio_2027_conteggi() to anon, authenticated;
+
 -- ── Grants espliciti (Supabase li dà di default, qui sono documentati) ─────
 grant usage on schema public to anon, authenticated;
 grant select, insert, update on public.members, public.access_requests,
